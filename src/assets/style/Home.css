@@ -1,0 +1,276 @@
+/* --- Scene Setup & Rich Cinematic Backgrounds --- */
+.scene-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 40px 20px; /* Prevents viewport crowding on ultra-small mobile displays */
+  box-sizing: border-box;
+  transition: background 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow-x: hidden; /* Hard security layout lock against unexpected horizontal scrollbars */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.scene-container.theme-sleep { 
+  background: linear-gradient(135deg, #0a1128 0%, #101f42 100%); 
+}
+.scene-container.theme-dnd { 
+  background: linear-gradient(135deg, #120105 0%, #26040a 100%); 
+}
+.scene-container.theme-personal { 
+  background: linear-gradient(135deg, #171103 0%, #302004 100%); 
+}
+
+/* --- 3D Perspective Context --- */
+.perspective-wrapper {
+  perspective: 1200px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.button-stack {
+  display: flex;
+  flex-direction: row; /* Default: Horizontal layout row for desktops and tablets */
+  justify-content: center;
+  align-items: center;
+  gap: 28px;           
+  transform: rotateX(22deg); 
+  transform-style: preserve-3d;
+  transition: flex-direction 0.4s ease, gap 0.4s ease;
+}
+
+/* --- Tactile 3D Button Bases --- */
+.liquid-btn {
+  position: relative;
+  width: 260px;        
+  height: 64px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.liquid-btn:hover:not(.active) {
+  transform: translateZ(16px) translateY(-4px);
+}
+
+.liquid-btn.active {
+  transform: translateZ(36px) translateY(-6px);
+}
+
+/* --- Glassmorphic Capsule Shell --- */
+.glass-base {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.25),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+    
+  transition: all 0.4s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.liquid-btn:hover:not(.active) .glass-base {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    inset 0 3px 6px rgba(255, 255, 255, 0.35),
+    0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.liquid-btn.active .glass-base {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    inset 0 4px 10px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.2),
+    0 16px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Dual-Layer Organic Water Engine --- */
+.liquid-wave {
+  position: absolute;
+  top: 105%; 
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  border-radius: 39%; 
+  transition: top 0.25s cubic-bezier(0.1, 0.8, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liquid-wave::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -5%;
+  width: 110%;
+  height: 110%;
+  border-radius: 43%; 
+  background: inherit;
+  opacity: 0.4; 
+  pointer-events: none;
+}
+
+.liquid-btn.active .liquid-wave {
+  top: -48%;
+  animation: slosh-primary 3s linear infinite;
+}
+
+.liquid-btn.active .liquid-wave::after {
+  animation: slosh-secondary 2.4s linear infinite;
+}
+
+.btn-sleep .liquid-wave { background: linear-gradient(45deg, #1e40af 0%, #00bfff 100%); }
+.btn-dnd .liquid-wave { background: linear-gradient(45deg, #9f1239 0%, #ff3b30 100%); }
+.btn-personal .liquid-wave { background: linear-gradient(45deg, #b45309 0%, #fbbf24 100%); }
+
+/* --- Ambient Floating Glow Maps --- */
+.glass-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  opacity: 0;
+  filter: blur(16px);
+  transition: opacity 0.2s ease;
+  transform: scale(0.9) translateY(4px);
+  z-index: 0;
+}
+
+.liquid-btn.active .glass-glow { 
+  opacity: 0.85; 
+}
+
+.btn-sleep .glass-glow { background: radial-gradient(circle, #00bfff 0%, transparent 70%); }
+.btn-dnd .glass-glow { background: radial-gradient(circle, #ff3b30 0%, transparent 70%); }
+.btn-personal .glass-glow { background: radial-gradient(circle, #fbbf24 0%, transparent 70%); }
+
+/* --- Perfectly Centered Interface Layer --- */
+.btn-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0 44px;
+  box-sizing: border-box;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  transform: translateZ(24px) translateY(2px); 
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.liquid-btn:hover:not(.active) .btn-content {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.liquid-btn.active .btn-content {
+  color: #ffffff !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-text {
+  flex-grow: 0;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1; 
+}
+
+.btn-more {
+  position: absolute;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+
+.liquid-btn:hover .btn-more,
+.liquid-btn.active .btn-more {
+  opacity: 0.9;
+}
+
+/* --- Complex Fluid Sloshing Mechanics --- */
+@keyframes slosh-primary {
+  0% { transform: rotate(0deg) translateY(0px); }
+  50% { transform: rotate(180deg) translateY(-6px) scaleX(1.03); }
+  100% { transform: rotate(360deg) translateY(0px); }
+}
+
+@keyframes slosh-secondary {
+  0% { transform: rotate(0deg) translateX(0px); }
+  50% { transform: rotate(-180deg) translateX(-8px) translateY(3px); }
+  100% { transform: rotate(-360deg) translateX(0px); }
+}
+
+/* ==========================================================================
+   INTERACTIVE RESPONSIVE MEDIA PLATFORMS
+   ========================================================================== */
+
+/* --- Tablet & Medium Viewports --- */
+@media (max-width: 900px) {
+  .button-stack {
+    gap: 16px; /* Tighten up spacing slightly so row doesn't hit edge boundaries */
+  }
+}
+
+/* --- Mobile Viewports (Phones) --- */
+@media (max-width: 850px) {
+  .button-stack {
+    flex-direction: column; /* Safely change layout from Row into a Column Stack */
+    gap: 32px;               /* Give ample vertical depth room for 3D translations */
+    transform: rotateX(18deg); /* Smooth down the 3D tilt slightly for clean stacked visibility */
+  }
+
+  .liquid-btn {
+    width: 280px; /* Slightly wider on mobile columns to give text beautiful breathing space */
+  }
+}
+
+/* --- Small Screen/Legacy Phone Adjustments (e.g., iPhone SE) --- */
+@media (max-width: 340px) {
+  .liquid-btn {
+    width: 240px; /* Gracefully scale button width down so it doesn't clip the outer viewport bounds */
+    height: 58px;  /* Proportional height correction */
+  }
+
+  .btn-content {
+    font-size: 14px; /* Crisp legibility optimization */
+    padding: 0 32px;
+  }
+  
+  .btn-more {
+    right: 14px;
+  }
+}
